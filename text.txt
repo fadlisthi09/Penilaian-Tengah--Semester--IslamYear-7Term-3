@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ATS PAI - SMP Global Mandiri Cibubur (40 Soal ADS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --ads-blue: #0071e3; --ads-dark: #1d1d1f; }
+        body { background-color: #f5f5f7; font-family: 'Inter', -apple-system, sans-serif; color: var(--ads-dark); -webkit-tap-highlight-color: transparent; }
+        .apple-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .class-btn.active { background-color: var(--ads-blue); color: white; border-color: var(--ads-blue); box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3); }
+        .certificate-container { background: #fff; border: 12px solid #1e3a8a; padding: 25px; width: 1123px; height: 794px; margin: 0 auto; position: relative; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
+        .cert-inner { border: 2px solid #b45309; height: 100%; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+        @media print { body * { visibility: hidden; } #cert-modal-content, #cert-modal-content * { visibility: visible; } #cert-modal-content { position: fixed; left: 0; top: 0; width: 100%; transform: scale(1); } .no-print { display: none !important; } }
+        @media (max-width: 1024px) { .cert-preview { transform: scale(0.6); transform-origin: top center; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="app" class="max-w-3xl mx-auto py-8 px-6">
+        
+        <!-- HEADER -->
+        <header class="text-center mb-10 no-print">
+            <div class="inline-block p-3 bg-white rounded-2xl shadow-sm mb-4">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight">SMP Global Mandiri Cibubur</h1>
+            <p class="text-slate-500 font-medium italic">40 Questions - ADS Innovation in PAIBP</p>
+        </header>
+
+        <!-- STEP 1: IDENTITAS -->
+        <div id="step-1" class="bg-white rounded-[2.5rem] p-10 shadow-xl border border-slate-100 no-print">
+            <h2 class="text-3xl font-black mb-8 text-center text-blue-600">Asesmen Tengah Semester</h2>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Nama Lengkap Siswa</label>
+                    <input type="text" id="input-nama" class="w-full bg-slate-50 border-0 rounded-2xl p-5 text-lg font-semibold focus:ring-2 focus:ring-blue-500 transition outline-none" placeholder="Ketik nama Anda...">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Pilih Kelas 7</label>
+                    <div class="grid grid-cols-2 gap-3" id="class-container">
+                        <button onclick="pickClass('7 Aristotle', this)" class="class-btn p-4 rounded-2xl border-2 border-slate-100 font-bold hover:bg-slate-50 transition">7 Aristotle</button>
+                        <button onclick="pickClass('7 Plato', this)" class="class-btn p-4 rounded-2xl border-2 border-slate-100 font-bold hover:bg-slate-50 transition">7 Plato</button>
+                        <button onclick="pickClass('7 Malthus', this)" class="class-btn p-4 rounded-2xl border-2 border-slate-100 font-bold hover:bg-slate-50 transition">7 Malthus</button>
+                        <button onclick="pickClass('7 Socrates', this)" class="class-btn p-4 rounded-2xl border-2 border-slate-100 font-bold hover:bg-slate-50 transition">7 Socrates</button>
+                        <button onclick="pickClass('7 Phytaghoras', this)" class="class-btn p-4 rounded-2xl border-2 border-slate-100 font-bold hover:bg-slate-50 transition">7 Phytaghoras</button>
+                    </div>
+                </div>
+                <button onclick="startExam()" class="w-full bg-blue-600 text-white font-black py-5 rounded-2xl text-xl shadow-lg shadow-blue-200 mt-4 active:scale-95 transition">MULAI ASESMEN</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: UJIAN -->
+        <div id="step-2" class="hidden no-print">
+            <div class="sticky top-4 z-50 bg-white/80 backdrop-blur-xl p-5 rounded-3xl shadow-sm border border-white flex justify-between items-center mb-8">
+                <div>
+                    <p id="display-nama" class="font-black text-blue-600"></p>
+                    <p id="display-kelas" class="text-xs font-bold text-slate-400 uppercase"></p>
+                </div>
+                <div class="bg-slate-900 text-white px-5 py-2 rounded-2xl font-mono font-bold" id="timer">90:00</div>
+            </div>
+            <div id="quiz-area" class="space-y-8"></div>
+            <button onclick="finishExam()" class="w-full bg-slate-900 text-white font-black py-6 rounded-3xl mt-12 mb-24 text-2xl shadow-2xl active:scale-95 transition">SUBMIT FINAL WORK</button>
+        </div>
+
+        <!-- STEP 3: HASIL -->
+        <div id="step-3" class="hidden text-center no-print">
+            <div class="bg-white rounded-[3rem] p-12 shadow-2xl border border-slate-100">
+                <p class="text-slate-400 font-bold uppercase tracking-widest mb-2">Pencapaian Skor</p>
+                <h2 id="final-score" class="text-[8rem] md:text-[10rem] font-black leading-none text-blue-600 mb-6 tracking-tighter">0</h2>
+                <button onclick="openCert()" class="w-full bg-amber-500 text-white font-black py-5 rounded-2xl text-xl shadow-xl shadow-amber-100">🎖️ GENERATE CERTIFICATE</button>
+            </div>
+        </div>
+
+        <!-- MODAL SERTIFIKAT -->
+        <div id="modal-cert" class="hidden fixed inset-0 bg-slate-950/95 z-[100] flex items-center justify-center p-4">
+            <div class="w-full max-w-6xl flex flex-col items-center overflow-auto h-full py-10">
+                <button onclick="closeCert()" class="mb-6 bg-white/10 text-white px-6 py-2 rounded-full font-bold no-print">Kembali</button>
+                <div id="cert-modal-content" class="cert-preview">
+                    <div class="certificate-container">
+                        <div class="cert-inner">
+                            <div class="text-center">
+                                <h4 class="font-bold text-blue-800 tracking-[0.4em] mb-2 uppercase">SMP Global Mandiri Cibubur</h4>
+                                <h1 class="text-7xl font-black text-slate-900" style="font-family: 'Cinzel', serif;">CERTIFICATE</h1>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-slate-500 font-serif italic text-lg">Dengan bangga mempersembahkan kepada:</p>
+                                <div id="cert-full-name" class="text-5xl text-blue-900 font-bold border-b-2 border-slate-200 px-10" style="font-family: 'Great Vibes', cursive;"></div>
+                                <p class="max-w-2xl mx-auto text-slate-600 text-lg leading-relaxed mt-6">Atas pemikiran kritis dan integritas karakter dalam menyelesaikan <b>40 Tantangan Asesmen Inovatif</b> PAIBP.</p>
+                            </div>
+                            <div class="flex justify-between w-full items-end px-20">
+                                <div class="text-center"><p class="text-xs font-bold text-slate-400 mb-1 uppercase">Final Score</p><div id="cert-score-val" class="text-6xl font-black text-blue-900">0</div></div>
+                                <div class="text-center border-t-2 border-slate-200 pt-4 px-10"><p id="cert-date" class="text-sm text-slate-500 mb-1"></p><p class="font-bold text-slate-800 uppercase tracking-tighter">PAIBP Facilitator</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 no-print"><button onclick="window.print()" class="bg-blue-600 text-white px-10 py-4 rounded-full font-black shadow-2xl">PRINT / SAVE PDF</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const soalDB = [
+            // 1-10: Malaikat & Karakter Digital
+            { q: "Setiap klik dan komentar di iPad akan dicatat. Keyakinan kepada Malaikat siapa yang membuat Anda lebih bijak di media sosial?", a: ["Jibril & Mikail", "Raqib & Atid", "Munkar & Nakir", "Malik & Ridwan"], c: 1, t: "Character" },
+            { q: "Saat membuat konten digital, Anda menyadari Malaikat Jibril bertugas menyampaikan kebenaran. Sikap 'Tabayyun' (verifikasi) mencerminkan keteladanan tugasnya dalam hal...", a: ["Mencari Like terbanyak", "Menyaring informasi agar tidak menyebar Hoax", "Mengedit foto agar viral", "Menghapus akun orang lain"], c: 1, t: "Critical Thinking" },
+            { q: "Malaikat Izrail bertugas mencabut nyawa. Kesadaran akan hal ini bagi seorang siswa ADS berarti...", a: ["Takut memakai iPad", "Menggunakan waktu dan perangkat digital untuk amal jariyah", "Berhenti belajar", "Menghapus semua aplikasi"], c: 1, t: "Character" },
+            { q: "Malaikat tidak memiliki nafsu. Berbeda dengan manusia yang sering tergoda konten negatif. Cara melatih diri agar seperti kepatuhan malaikat adalah...", a: ["Mematikan iPad selamanya", "Membangun disiplin diri dan kontrol akses konten", "Mengandalkan orang lain untuk menjaga", "Tidak peduli"], c: 1, t: "Critical Thinking" },
+            { q: "Malaikat Mikail mengatur rezeki. Syukur atas fasilitas iPad yang diberikan orang tua termasuk bentuk iman kepadanya melalui...", a: ["Menjual iPad tersebut", "Merawat dan menggunakannya untuk menuntut ilmu", "Membandingkan dengan iPad teman yang lebih mahal", "Menggunakannya untuk bermain game seharian"], c: 1, t: "Character" },
+            { q: "Dalam proyek kelompok menggunakan aplikasi Keynote, teman Anda tidak bekerja. Sikap jujur (Amanah) seperti malaikat yang Anda tunjukkan adalah...", a: ["Melaporkan teman dengan niat menjatuhkan", "Mengajak bicara baik-baik dan membagi tugas secara adil", "Mengeluarkan teman tanpa diskusi", "Mengerjakan sendiri lalu mengeluh"], c: 1, t: "Collaboration" },
+            { q: "Malaikat Munkar dan Nakir bertanya di kubur. 'Siapa Tuhanmu?' adalah salah satu pertanyaannya. Di dunia, cara menunjukkan Allah sebagai Tuhan dalam kehidupan digital adalah...", a: ["Menjadikan iPad sebagai tujuan utama hidup", "Meletakkan aturan Allah di atas tren media sosial", "Mengikuti semua gaya hidup influencer", "Hanya berdoa saat ujian"], c: 1, t: "Character" },
+            { q: "Malaikat diciptakan dari Nur (cahaya). Sifatnya yang selalu bertasbih mengajarkan kita untuk selalu...", a: ["Berteriak di kelas", "Mengingat Allah dalam setiap aktivitas digital", "Berdiam diri tanpa bekerja", "Mencari perhatian manusia"], c: 1, t: "Character" },
+            { q: "Malaikat Malik menjaga neraka. Rasa takut akan siksa neraka bagi pengguna internet seharusnya mencegah mereka dari perilaku...", a: ["Membaca e-book", "Cyber-bullying dan menebar kebencian", "Mengedit video presentasi", "Zoom meeting"], c: 1, t: "Critical Thinking" },
+            { q: "Malaikat Ridwan menjaga surga. Harapan masuk surga memotivasi siswa untuk membuat konten yang...", a: ["Menghina fisik orang lain", "Menginspirasi dan mengajak kepada kebaikan", "Hanya berisi pamer kekayaan", "Memicu perdebatan"], c: 1, t: "Creativity" },
+            // 11-20: Salat & Kedisiplinan
+            { q: "Salat melatih fokus. Bagaimana fokus salat dapat membantu Anda saat mengerjakan tugas coding di iPad?", a: ["Membuat mata cepat lelah", "Melatih konsentrasi agar tidak mudah terdistraksi notifikasi", "Membuat tugas selesai otomatis", "Tidak ada hubungannya"], c: 1, t: "Critical Thinking" },
+            { q: "Salat berjamaah mengajarkan ketaatan pada imam selama imam benar. Dalam kolaborasi tim, sikap ini berarti...", a: ["Menentang semua aturan ketua", "Mendukung pemimpin selama instruksinya benar dan baik", "Diam saja meski pemimpin salah", "Ingin menjadi imam terus"], c: 1, t: "Collaboration" },
+            { q: "Waktu salat sudah ditentukan. Kedisiplinan waktu salat seharusnya tercermin dalam cara Anda...", a: ["Mengabaikan deadline tugas", "Mengatur 'Screen Time' dan mematuhi jadwal belajar", "Mengerjakan tugas saat waktu salat tiba", "Tidur sepanjang hari"], c: 1, t: "Character" },
+            { q: "Gerakan salat harus tertib (berurutan). Dalam algoritma berpikir, hal ini melatih kita untuk...", a: ["Berpikir acak", "Berpikir sistematis dan terstruktur", "Bekerja tanpa rencana", "Menunggu instruksi terus"], c: 1, t: "Critical Thinking" },
+            { q: "Suatu hari iPad Anda rusak saat akan mengumpulkan tugas. Sikap sabar yang dilatih dari salat adalah...", a: ["Melempar iPad tersebut", "Tenang dan mencari solusi/melapor ke guru dengan sopan", "Menangis seharian", "Menyalahkan orang tua"], c: 1, t: "Character" },
+            { q: "Salat adalah sarana komunikasi dengan Allah. Dalam presentasi di kelas, komunikasi yang baik harus bersifat...", a: ["Kasar dan cepat", "Santun, jelas, dan jujur", "Hanya membacakan slide", "Menggunakan bahasa yang tidak dimengerti"], c: 1, t: "Communication" },
+            { q: "Seorang makmum laki-laki mengingatkan imam yang salah dengan membaca 'Subhanallah'. Hal ini mengajarkan bahwa kritik harus...", a: ["Disampaikan dengan teriak", "Disampaikan dengan cara yang mulia dan di waktu yang tepat", "Disimpan sendiri agar tidak malu", "Diberitahukan kepada semua orang di media sosial"], c: 1, t: "Communication" },
+            { q: "Wudu sebelum salat adalah syarat sah. Kebersihan lahir batin ini jika diterapkan pada perangkat digital berarti...", a: ["Mencuci iPad dengan air", "Membersihkan iPad dari file sampah dan konten negatif", "Memasang banyak stiker", "Membeli casing baru"], c: 1, t: "Character" },
+            { q: "Niat dalam salat menentukan sahnya ibadah. Dalam menggunakan teknologi, niat yang benar adalah untuk...", a: ["Dipuji sebagai anak gadget", "Mencari ridha Allah melalui ilmu yang bermanfaat", "Mencari celah untuk mencontek", "Bersenang-senang tanpa batas"], c: 1, t: "Character" },
+            { q: "Salat melatih empati (merasa diawasi Allah). Saat teman Anda kesulitan menggunakan aplikasi Clips, tindakan Anda adalah...", a: ["Mengejeknya 'gaptek'", "Membantu menunjukkan caranya dengan sabar", "Pura-pura tidak melihat", "Mengerjakan tugas sendiri saja"], c: 1, t: "Collaboration" },
+            // 21-40: Campuran Konteks ADS (Syukur, Sabar, Karakter)
+            { q: "Anda mendapat nilai rendah pada tugas video. Sikap syukur yang tepat adalah...", a: ["Berhenti mencoba", "Bersyukur atas evaluasi untuk memperbaiki kualitas di tugas berikutnya", "Merasa Allah tidak adil", "Menyalahkan aplikasi yang error"], c: 1, t: "Critical Thinking" },
+            { q: "Fitur 'Accessibility' di iPad membantu teman yang berkebutuhan khusus. Membantu mereka menggunakannya adalah perwujudan syukur dalam bentuk...", a: ["Lisan saja", "Perbuatan (Bil Arkan)", "Hati saja", "Pamer kebaikan"], c: 1, t: "Collaboration" },
+            { q: "Digital Footprint (jejak digital) bersifat permanen. Hal ini mengingatkan kita pada catatan malaikat yang bersifat...", a: ["Bisa dihapus kapan saja", "Kekal dan akan dipertanggungjawabkan", "Hanya rahasia Allah", "Hanya berlaku di sekolah"], c: 1, t: "Character" },
+            { q: "Seorang siswa menggunakan iPad untuk menyebar aib teman. Hal ini melanggar perintah Allah untuk menjaga...", a: ["Privasi (Aurot) dan kehormatan orang lain", "Kecepatan internet", "Baterai iPad", "Kerapihan seragam"], c: 0, t: "Character" },
+            { q: "Inovasi digital di sekolah harus membawa manfaat. Jika sebuah aplikasi membuat Anda lalai salat, maka sikap bijaknya adalah...", a: ["Menghapus agama", "Mengatur ulang skala prioritas dan membatasi penggunaan", "Menyalahkan pencipta aplikasi", "Minta izin tidak salat"], c: 1, t: "Critical Thinking" },
+            { q: "Syukur atas kemampuan mendesain di Canva adalah dengan...", a: ["Membuat poster ajakan salat berjamaah", "Membuat desain untuk mengejek orang", "Tidak pernah menggunakan aplikasi tersebut", "Merasa paling hebat"], c: 0, t: "Creativity" },
+            { q: "Saat iPad teman hilang, tindakan empati yang dilatih dalam Islam adalah...", a: ["Menertawakannya karena ceroboh", "Membantu mencari dan menghiburnya", "Mengatakan itu salahnya sendiri", "Acuh tak acuh"], c: 1, t: "Character" },
+            { q: "Malaikat Jibril membawa wahyu yang menjadi cahaya kehidupan. Ilmu yang kita pelajari di sekolah seharusnya...", a: ["Membuat kita sombong", "Menjadi petunjuk untuk berbuat kebaikan", "Hanya untuk mencari nilai", "Cepat dilupakan"], c: 1, t: "Character" },
+            { q: "Membaca Al-Qur'an melalui aplikasi iPad mendapatkan pahala yang sama dengan mushaf cetak. Ini menunjukkan bahwa teknologi...", a: ["Menggantikan agama", "Adalah sarana untuk mempermudah ibadah", "Hanya untuk hiburan", "Mengurangi kesucian kitab"], c: 1, t: "Critical Thinking" },
+            { q: "Kesabaran dalam proses rendering video yang lama melatih kita untuk...", a: ["Marah-marah", "Menghargai sebuah proses dan ikhtiar", "Membatalkan tugas", "Membanting iPad"], c: 1, t: "Character" },
+            { q: "Etika berkomunikasi di grup WhatsApp kelas harus mencerminkan sifat...", a: ["Kasar", "Sidiq (jujur) dan Fathonah (bijaksana)", "Provokatif", "Pasif"], c: 1, t: "Communication" },
+            { q: "Allah Maha Melihat (Al-Bashir). Keyakinan ini membuat siswa ADS tidak akan...", a: ["Belajar giat", "Menyontek saat ujian online meskipun tidak ada pengawas", "Memakai iPad", "Membantu orang tua"], c: 1, t: "Character" },
+            { q: "Kerja sama dalam membuat Podcast agama memerlukan nilai...", a: ["Individualisme", "Ukhuwah (Persaudaraan) dan kerja tim", "Persaingan tidak sehat", "Saling menjatuhkan"], c: 1, t: "Collaboration" },
+            { q: "Menggunakan ChatGPT atau AI untuk mengerjakan semua tugas tanpa berpikir adalah contoh...", a: ["Kecerdasan luar biasa", "Penyalahgunaan nikmat akal dan teknologi", "Inovasi ADS yang benar", "Efisiensi waktu"], c: 1, t: "Critical Thinking" },
+            { q: "Malaikat selalu taat tanpa mengeluh. Dalam menjalankan piket kelas, kita seharusnya...", a: ["Kabur", "Mengerjakan dengan ikhlas dan penuh tanggung jawab", "Minta bayaran", "Menyuruh orang lain saja"], c: 1, t: "Character" },
+            { q: "Syukur atas wifi sekolah yang kencang adalah dengan...", a: ["Download film secara ilegal", "Mengakses sumber belajar dan referensi tugas", "Main game online saat jam pelajaran", "Mematikan wifi agar orang lain tidak bisa pakai"], c: 1, t: "Character" },
+            { q: "Sikap saat melihat konten yang meragukan (Syubhat) di internet adalah...", a: ["Langsung percaya", "Meninggalkan dan mencari kebenaran", "Komentar negatif", "Share ke semua orang"], c: 1, t: "Critical Thinking" },
+            { q: "Malaikat Atid mencatat amal buruk. Tindakan 'Ghibah' (membicarakan keburukan orang) di media sosial akan...", a: ["Meningkatkan popularitas", "Menjadi beban dosa yang dicatat permanen", "Hanya bercanda saja", "Dimaafkan otomatis"], c: 1, t: "Character" },
+            { q: "Integritas akademik saat ujian menggunakan iPad berarti...", a: ["Membuka tab lain untuk mencari jawaban", "Fokus pada kemampuan diri dan percaya diri", "Bertanya jawaban di grup chat", "Minta tolong kakak mengerjakan"], c: 1, t: "Character" },
+            { q: "Sebagai siswa SMP Global Mandiri yang inovatif, profil pelajar muslim yang ideal adalah...", a: ["Pintar teknologi tapi lupa ibadah", "Sholeh ritual tapi gaptek", "Unggul dalam teknologi dan kokoh dalam iman/karakter", "Tidak peduli keduanya"], c: 2, t: "Character" }
+        ];
+
+        let studentName = "", studentClass = "", score = 0;
+        let timeLeft = 5400; // 90 menit
+
+        function pickClass(c, btn) {
+            studentClass = c;
+            document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function startExam() {
+            studentName = document.getElementById('input-nama').value.trim();
+            if(!studentName || !studentClass) return alert("Isi nama dan pilih kelas!");
+            document.getElementById('display-nama').innerText = studentName;
+            document.getElementById('display-kelas').innerText = studentClass;
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            renderQuiz(); startTimer(); window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function renderQuiz() {
+            const area = document.getElementById('quiz-area');
+            area.innerHTML = soalDB.map((s, i) => `
+                <div class="apple-card bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="bg-blue-50 text-blue-600 text-[10px] font-black px-4 py-1.5 rounded-full tracking-widest uppercase">${s.t}</span>
+                        <span class="text-slate-200 font-black text-2xl">${i+1<10?'0':''}${i+1}</span>
+                    </div>
+                    <p class="text-xl font-bold text-slate-800 leading-snug mb-8">${s.q}</p>
+                    <div class="space-y-3">
+                        ${s.a.map((opt, idx) => `
+                            <label class="flex items-center p-5 border-2 border-slate-50 rounded-2xl cursor-pointer hover:bg-slate-50 active:bg-blue-50 transition-all">
+                                <input type="radio" name="q${i}" value="${idx}" class="w-5 h-5 accent-blue-600">
+                                <span class="ml-4 font-semibold text-slate-600">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startTimer() {
+            const t = setInterval(() => {
+                let m = Math.floor(timeLeft/60), s = timeLeft%60;
+                document.getElementById('timer').innerText = `${m}:${s<10?'0':''}${s}`;
+                if(timeLeft <= 0) { clearInterval(t); finishExam(); }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function finishExam() {
+            let correct = 0;
+            soalDB.forEach((s, i) => {
+                const ans = document.querySelector(`input[name="q${i}"]:checked`);
+                if(ans && parseInt(ans.value) === s.c) correct++;
+            });
+            score = Math.round((correct/soalDB.length)*100);
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openCert() {
+            document.getElementById('cert-full-name').innerText = `${studentName} - ${studentClass}`;
+            document.getElementById('cert-score-val').innerText = score;
+            document.getElementById('cert-date').innerText = "Cibubur, " + new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+            document.getElementById('modal-cert').classList.remove('hidden');
+        }
+
+        function closeCert() { document.getElementById('modal-cert').classList.add('hidden'); }
+    </script>
+</body>
+</html>
+
